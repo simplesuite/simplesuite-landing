@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="250" height="250" alt="simpleSuite logo" src="https://github.com/user-attachments/assets/753aa8a3-3b44-41e4-af7a-e3dc8cd33e7f" />
+  <img width="250" height="250" alt="simpleSuite logo" src="src/assets/logo.png" />
 </p>
 
 <h1 align="center">simpleSuite Landing</h1>
