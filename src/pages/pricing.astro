@@ -14,7 +14,7 @@ const home = products.simplehome;
 >
   <section class="pricing-hero">
     <h1>Simple pricing, no surprises</h1>
-    <p>Every app starts free. Pro plans are available for simpleBudget and simpleTracker.</p>
+    <p>Every app starts free. Upgrade when you need more.</p>
   </section>
 
   <section class="self-host-banner">
@@ -152,24 +152,34 @@ const home = products.simplehome;
       <div class="plan-card">
         <div class="plan-header">
           <h3>Free</h3>
-          <div class="plan-price"><span class="price">$0</span><span class="period">/month</span></div>
+          <div class="plan-price">
+            <span class="price">$0</span>
+            <span class="period">/month</span>
+          </div>
         </div>
         <ul class="plan-features">
+          <li>Manage one property</li>
           <li>Work history and recurring maintenance reminders</li>
           <li>Assets, projects, and itemized costs</li>
-          <li>Manage, switch between, and share multiple households</li>
           <li>Work history CSV and household JSON exports</li>
         </ul>
         <a href={home.url} class="btn btn-home btn-large plan-cta">Open simple<strong>Home</strong></a>
       </div>
+
       <div class="plan-card">
         <div class="plan-header">
           <h3>Pro</h3>
-          <p class="period">Planned subscription</p>
+          <div class="plan-price">
+            <span class="price">$5</span>
+            <span class="period">/month</span>
+          </div>
         </div>
-        <p class="planned-feature">
-          <strong>Multi-property reporting</strong> brings maintenance history and spending from multiple properties into one report.
-        </p>
+        <ul class="plan-features">
+          <li>Share a property with household members</li>
+          <li>Manage and switch between multiple properties</li>
+          <li>Multi-property reporting for maintenance history and spending</li>
+        </ul>
+        <a href={home.url} class="btn btn-home btn-large plan-cta">Upgrade to Pro</a>
       </div>
     </div>
   </section>
@@ -208,7 +218,7 @@ const home = products.simplehome;
       <div class="faq-item">
         <h4>Is there a bundle discount?</h4>
         <p>
-          simpleBudget Pro and simpleTracker Pro are billed separately.
+          Each app's Pro subscription is billed separately.
         </p>
       </div>
     </div>
@@ -407,16 +417,6 @@ const home = products.simplehome;
 
   .home-section {
     scroll-margin-top: 5rem;
-  }
-
-  .planned-feature {
-    margin-top: 2rem;
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-  }
-
-  .planned-feature strong {
-    color: var(--color-home);
   }
 
   .home-section .plan-features li::before {
