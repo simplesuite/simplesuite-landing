@@ -5,6 +5,10 @@ import budgetLogo from "../assets/simplebudget.png";
 import trackerLogo from "../assets/simpleTracker.png";
 import budgetScreenshot from "../assets/screenshots/simplebudget/budget_page.png";
 import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetails.png";
+import homeScreenshot from "../assets/screenshots/simplehome/mobile-maintenance.png";
+import { products } from "../products";
+
+const home = products.simplehome;
 ---
 
 <Base title="simpleSuite — Simple Tools for Everyday Life">
@@ -12,7 +16,7 @@ import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetail
     <h1>Simple tools for<br />everyday life</h1>
     <p class="hero-sub">
       A growing suite of apps designed to do one thing well — and stay out of
-      your way. Manage your money. Organize your tasks. More to come.
+      your way. Manage your money, organize your tasks, and keep up with your home.
     </p>
     <p class="hero-sub">
       All apps are fully <a href="https://github.com/simplesuite/simplesuite-selfhost" target="_blank" rel="noopener noreferrer" class="self-host-link">self-host friendly</a>
@@ -104,6 +108,37 @@ import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetail
           />
         </div>
       </div>
+
+      <div class="product-card home">
+        <div class="product-card-content">
+          <Image src={home.logo} alt="" width={48} height={48} class="product-card-logo" />
+          <h3>simple<strong>Home</strong></h3>
+          <p class="product-tagline">{home.tagline}</p>
+          <p>
+            Keep track of repairs, small projects, and the appliances and systems you look after.
+            Find the paint you used last year or see when the furnace filter was last changed.
+          </p>
+          <ul class="product-highlights">
+            <li>Search work history by task, area, or asset</li>
+            <li>Schedule one-time and recurring maintenance</li>
+            <li>Keep appliance specs and service records together</li>
+            <li>Track estimates and itemized project costs</li>
+            <li>Export work history and household records</li>
+          </ul>
+          <div class="product-card-actions">
+            <a href={home.url} class="btn btn-home" aria-label="Open App — simpleHome">Open App →</a>
+            <a href={home.path} class="btn btn-secondary" aria-label="Read More about simpleHome">Read More</a>
+          </div>
+        </div>
+        <div class="product-card-preview">
+          <Image
+            src={homeScreenshot}
+            alt="simpleHome showing scheduled maintenance with options to complete, delay, or dismiss each reminder"
+            width={280}
+            class="product-card-screenshot"
+          />
+        </div>
+      </div>
     </div>
   </section>
 
@@ -122,16 +157,14 @@ import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetail
         <div class="value-icon">📱</div>
         <h3>Works everywhere</h3>
         <p>
-          Install as a PWA on any device or use in any browser. Your data is
-          always with you — even offline.
+          Open simpleSuite in your browser or install your apps for quick access from your home screen.
         </p>
       </div>
       <div class="value-card">
         <div class="value-icon">🔒</div>
         <h3>Private & secure</h3>
         <p>
-          Your data is never sold or shared. We make money from subscriptions,
-          not from you.
+          Share records with the people you choose, and run your own backend if you prefer to self-host.
         </p>
       </div>
       <div class="value-card">
@@ -158,6 +191,7 @@ import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetail
         href="https://tracker.simplesuite.dev"
         class="btn btn-tracker btn-large">Try simple<strong>Tracker</strong></a
       >
+      <a href={home.url} class="btn btn-home btn-large">Try simple<strong>Home</strong></a>
     </div>
   </section>
 </Base>
@@ -359,6 +393,11 @@ import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetail
 
   .product-card.tracker .product-highlights li::before {
     color: var(--color-tracker);
+  }
+
+  .product-card.home .product-tagline,
+  .product-card.home .product-highlights li::before {
+    color: var(--color-home);
   }
 
   .values {

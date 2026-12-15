@@ -6,13 +6,14 @@ category: install
 order: 2
 ---
 
-Every simpleSuite app (simpleBudget, simpleTracker, etc.) is a Progressive Web App (PWA) that you can install directly from Chrome — no Play Store needed.
+Every simpleSuite app is a Progressive Web App (PWA) that you can install directly from Chrome — no Play Store needed.
 
 ## Steps
 
 1. **Open Chrome** and go to the app you want to install:
    - simpleBudget: [budget.simplesuite.dev](https://budget.simplesuite.dev)
    - simpleTracker: [tracker.simplesuite.dev](https://tracker.simplesuite.dev)
+   - simpleHome: [home.simplesuite.dev](https://home.simplesuite.dev)
 2. You should see a banner at the bottom saying **"Add to Home screen"** — tap it
 3. If no banner appears, tap the **three-dot menu** (⋮) in the top-right corner
 4. Tap **"Install app"** or **"Add to Home screen"**
@@ -24,7 +25,7 @@ The app icon will appear on your home screen and in your app drawer.
 
 - Works in **Chrome, Edge, and Samsung Internet** — most Chromium-based browsers support PWA install
 - The app opens in its own window with no browser UI
-- It works offline — data syncs automatically when connectivity returns
+- simpleBudget and simpleTracker support offline work and sync when connectivity returns
 - Updates happen in the background — you'll see a prompt when a new version is ready
 - You can install multiple simpleSuite apps — each gets its own icon
 

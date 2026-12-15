@@ -2,8 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import budgetLogo from '../../assets/simplebudget.png';
-import trackerLogo from '../../assets/simpleTracker.png';
+import { products } from '../../products';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -15,21 +14,17 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
+const product = guide.data.product === 'general' ? null : products[guide.data.product];
 ---
 
 <Base title={`${guide.data.title} — simpleSuite`} description={guide.data.description}>
   <article class="guide">
     <a href="/guides" class="back-link">← All Guides</a>
     <div class="guide-product-badge">
-      {guide.data.product === 'simplebudget' && (
-        <Image src={budgetLogo} alt="" width={20} height={20} class="guide-product-logo" />
-        <span class="guide-product-name budget" set:html="simple<strong>Budget</strong>"></span>
-      )}
-      {guide.data.product === 'simpletracker' && (
-        <Image src={trackerLogo} alt="" width={20} height={20} class="guide-product-logo" />
-        <span class="guide-product-name tracker" set:html="simple<strong>Tracker</strong>"></span>
-      )}
-      {guide.data.product === 'general' && (
+      {product ? (
+        <Image src={product.logo} alt="" width={20} height={20} class="guide-product-logo" />
+        <span class="guide-product-name" style={{ color: product.color }}>simple<strong>{product.name}</strong></span>
+      ) : (
         <span class="guide-product-emoji">📚</span>
         <span class="guide-product-name">General</span>
       )}
@@ -84,14 +79,6 @@ const { Content } = await render(guide);
 
   .guide-product-name strong {
     font-weight: 700;
-  }
-
-  .guide-product-name.budget {
-    color: var(--color-primary);
-  }
-
-  .guide-product-name.tracker {
-    color: var(--color-tracker);
   }
 
   .guide h1 {

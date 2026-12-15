@@ -3,6 +3,9 @@ import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import budgetLogo from "../assets/simplebudget.png";
 import trackerLogo from "../assets/simpleTracker.png";
+import { products } from "../products";
+
+const home = products.simplehome;
 ---
 
 <Base
@@ -118,8 +121,8 @@ import trackerLogo from "../assets/simpleTracker.png";
         >
       </div>
 
-      <div class="plan-card featured tracker-featured">
-        <div class="plan-badge tracker-badge">Pro</div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Pro</div>
         <div class="plan-header">
           <h3>Pro</h3>
           <div class="plan-price">
@@ -136,6 +139,48 @@ import trackerLogo from "../assets/simpleTracker.png";
           href="https://tracker.simplesuite.dev"
           class="btn btn-tracker btn-large plan-cta">Upgrade to Pro</a
         >
+      </div>
+    </div>
+  </section>
+
+  <section class="product-pricing home-section" id="simplehome-pricing">
+    <h2 class="product-pricing-title">
+      <Image src={home.logo} alt="" width={32} height={32} class="pricing-logo" />
+      <span>simple<strong>Home</strong></span>
+    </h2>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-header">
+          <h3>Free</h3>
+          <div class="plan-price">
+            <span class="price">$0</span>
+            <span class="period">/month</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>Manage one property</li>
+          <li>Work history and recurring maintenance reminders</li>
+          <li>Assets, projects, and itemized costs</li>
+          <li>Work history CSV and household JSON exports</li>
+        </ul>
+        <a href={home.url} class="btn btn-secondary btn-large plan-cta">Get Started</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-badge">Pro</div>
+        <div class="plan-header">
+          <h3>Pro</h3>
+          <div class="plan-price">
+            <span class="price">$5</span>
+            <span class="period">/month</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>Share a property with household members</li>
+          <li>Manage and switch between multiple properties</li>
+          <li>Multi-property reporting for maintenance history and spending</li>
+        </ul>
+        <a href={home.url} class="btn btn-home btn-large plan-cta">Upgrade to Pro</a>
       </div>
     </div>
   </section>
@@ -174,8 +219,7 @@ import trackerLogo from "../assets/simpleTracker.png";
       <div class="faq-item">
         <h4>Is there a bundle discount?</h4>
         <p>
-          Not yet — each app is priced and billed independently. We may offer
-          bundle pricing as the suite grows.
+          Each app's Pro subscription is billed separately.
         </p>
       </div>
     </div>
@@ -263,7 +307,7 @@ import trackerLogo from "../assets/simpleTracker.png";
 
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
     max-width: 750px;
   }
@@ -279,8 +323,8 @@ import trackerLogo from "../assets/simpleTracker.png";
   }
 
   .plan-card.featured {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 40px rgba(76, 128, 158, 0.15);
+    border-color: var(--plan-accent, var(--color-primary));
+    box-shadow: 0 0 40px color-mix(in srgb, var(--plan-accent, var(--color-primary)) 15%, transparent);
   }
 
   .plan-badge {
@@ -288,8 +332,8 @@ import trackerLogo from "../assets/simpleTracker.png";
     top: -0.75rem;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--color-primary);
-    color: #fff;
+    background: var(--plan-accent, var(--color-primary));
+    color: var(--plan-badge-text, #fff);
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.25rem 1rem;
@@ -339,7 +383,7 @@ import trackerLogo from "../assets/simpleTracker.png";
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--color-primary);
+    color: var(--plan-accent, var(--color-primary));
     font-weight: 700;
   }
 
@@ -358,18 +402,15 @@ import trackerLogo from "../assets/simpleTracker.png";
     color: #000;
   }
 
-  .plan-card.tracker-featured {
-    border-color: var(--color-tracker);
-    box-shadow: 0 0 40px rgba(215, 154, 0, 0.15);
+  .tracker-section {
+    --plan-accent: var(--color-tracker);
+    --plan-badge-text: #000;
   }
 
-  .tracker-badge {
-    background: var(--color-tracker) !important;
-    color: #000 !important;
-  }
-
-  .tracker-section .plan-features li::before {
-    color: var(--color-tracker);
+  .home-section {
+    --plan-accent: var(--color-home);
+    --plan-badge-text: #153c33;
+    scroll-margin-top: 5rem;
   }
 
   .faq {

@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
-import budgetLogo from "../assets/simplebudget.png";
-import trackerLogo from "../assets/simpleTracker.png";
+import { products } from "../products";
+
+const suiteProducts = Object.values(products);
+const suiteDescription = "Open-source tools for everyday life. Manage your money, organize your tasks, and stay on top of home maintenance with simpleSuite.";
 
 interface Props {
   title: string;
@@ -12,7 +14,7 @@ interface Props {
 
 const {
   title,
-  description = "Simple, beautiful tools to manage your money and your tasks. simpleBudget and simpleTracker — part of the simpleSuite family.",
+  description = suiteDescription,
   ogImage = "/android-chrome-192x192.png",
 } = Astro.props;
 
@@ -24,8 +26,7 @@ const structuredData = {
   name: "simpleSuite",
   url: "https://simplesuite.dev",
   logo: "https://simplesuite.dev/android-chrome-192x192.png",
-  description:
-    "Simple, beautiful tools to manage your money and your tasks. simpleBudget and simpleTracker — part of the simpleSuite family.",
+  description: suiteDescription,
   sameAs: ["https://github.com/simplesuite"],
 };
 ---
@@ -70,7 +71,8 @@ const structuredData = {
         <a href="/" class="logo"
           ><Image
             src={logo}
-            alt="simpleSuite logo"
+            alt=""
+            loading="eager"
             width={32}
             height={32}
           /><span>simple<strong>Suite</strong></span></a
@@ -111,35 +113,15 @@ const structuredData = {
               >
             </button>
             <div class="nav-dropdown-menu" role="menu">
-              <a href="/simplebudget" role="menuitem" class="dropdown-item">
-                <Image
-                  src={budgetLogo}
-                  alt=""
-                  width={24}
-                  height={24}
-                  class="dropdown-logo"
-                />
-                <div>
-                  <span class="product-name">simple<strong>Budget</strong></span
-                  >
-                  <span>Budgeting made simple</span>
-                </div>
-              </a>
-              <a href="/simpletracker" role="menuitem" class="dropdown-item">
-                <Image
-                  src={trackerLogo}
-                  alt=""
-                  width={24}
-                  height={24}
-                  class="dropdown-logo"
-                />
-                <div>
-                  <span class="product-name"
-                    >simple<strong>Tracker</strong></span
-                  >
-                  <span>Notes, tasks & projects made simple</span>
-                </div>
-              </a>
+              {suiteProducts.map((product) => (
+                <a href={product.path} role="menuitem" class="dropdown-item">
+                  <Image src={product.logo} alt="" width={24} height={24} class="dropdown-logo" />
+                  <div>
+                    <span class="product-name">simple<strong>{product.name}</strong></span>
+                    <span>{product.tagline}</span>
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
           <a href="/pricing">Pricing</a>
@@ -165,8 +147,9 @@ const structuredData = {
           </a>
         </div>
         <div class="mobile-menu" aria-hidden="true">
-          <a href="/simplebudget">simple<strong>Budget</strong></a>
-          <a href="/simpletracker">simple<strong>Tracker</strong></a>
+          {suiteProducts.map((product) => (
+            <a href={product.path}>simple<strong>{product.name}</strong></a>
+          ))}
           <a href="/pricing">Pricing</a>
           <a href="/guides">Guides</a>
           <a href="/about">About</a>
@@ -198,8 +181,9 @@ const structuredData = {
         </div>
         <div class="footer-col">
           <h4>Products</h4>
-          <a href="/simplebudget">simple<strong>Budget</strong></a>
-          <a href="/simpletracker">simple<strong>Tracker</strong></a>
+          {suiteProducts.map((product) => (
+            <a href={product.path}>simple<strong>{product.name}</strong></a>
+          ))}
         </div>
         <div class="footer-col">
           <h4>Resources</h4>
@@ -228,6 +212,8 @@ const structuredData = {
     --color-primary-hover: #5a93b3;
     --color-tracker: #d79a00;
     --color-tracker-hover: #e5ad1a;
+    --color-home: #a7d4ad;
+    --color-home-hover: #c4e6c7;
     --color-secondary: #d6a058;
     --color-bg: #0f1117;
     --color-surface: #1a1d27;
@@ -452,6 +438,15 @@ const structuredData = {
   .btn-tracker:hover {
     background: var(--color-tracker-hover);
     color: #000;
+  }
+
+  .btn-home {
+    background: var(--color-home);
+    color: #153c33;
+  }
+
+  .btn-home:hover {
+    background: var(--color-home-hover);
   }
 
   .btn-secondary {

@@ -2,8 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import budgetLogo from "../../assets/simplebudget.png";
-import trackerLogo from "../../assets/simpleTracker.png";
+import { products } from "../../products";
 import suiteLogo from "../../assets/logo.png";
 
 const allGuides = await getCollection("guides");
@@ -14,13 +13,12 @@ const categories = [
   { key: "features", label: "Features & How-Tos" },
 ] as const;
 
-const products = [
-  { key: "general", label: "General", icon: "📚" },
-  { key: "simplebudget", label: "simpleBudget", icon: "budget" },
-  { key: "simpletracker", label: "simpleTracker", icon: "tracker" },
-] as const;
+const guideProducts = [
+  { key: "general", name: "General", logo: suiteLogo, color: "rgba(255, 255, 255, 0.15)", general: true },
+  ...Object.entries(products).map(([key, product]) => ({ ...product, key, general: false })),
+];
 
-const grouped = products
+const grouped = guideProducts
   .map((product) => ({
     ...product,
     categories: categories
@@ -50,44 +48,10 @@ const grouped = products
   <section class="guides-list">
     {
       grouped.map((product) => (
-        <div class={`product-section ${product.key}`}>
+        <div class="product-section" style={{ '--guide-accent': product.color }}>
           <div class="product-section-header">
-            {product.icon === "budget" && (
-              <Image
-                src={budgetLogo}
-                alt=""
-                width={28}
-                height={28}
-                class="product-section-logo"
-              />
-            )}
-            {product.icon === "tracker" && (
-              <Image
-                src={trackerLogo}
-                alt=""
-                width={28}
-                height={28}
-                class="product-section-logo"
-              />
-            )}
-            {product.icon === "📚" && (
-              <Image
-                src={suiteLogo}
-                alt=""
-                width={28}
-                height={28}
-                class="product-section-logo"
-              />
-            )}
-            <h2
-              set:html={
-                product.key === "simplebudget"
-                  ? "simple<strong>Budget</strong>"
-                  : product.key === "simpletracker"
-                    ? "simple<strong>Tracker</strong>"
-                    : "General"
-              }
-            />
+            <Image src={product.logo} alt="" width={28} height={28} class="product-section-logo" />
+            <h2>{product.general ? 'General' : <>simple<strong>{product.name}</strong></>}</h2>
           </div>
 
           {product.categories.map((cat) => (
@@ -182,14 +146,6 @@ const grouped = products
     font-weight: 700;
   }
 
-  .product-section.simpletracker .product-section-header h2 {
-    color: var(--color-text);
-  }
-
-  .product-section.simplebudget .product-section-header h2 {
-    color: var(--color-text);
-  }
-
   .guide-category {
     margin-bottom: 1.5rem;
   }
@@ -205,7 +161,7 @@ const grouped = products
 
   .guide-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1rem;
   }
 
@@ -221,16 +177,8 @@ const grouped = products
   }
 
   .guide-card:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--guide-accent);
     transform: translateY(-2px);
-  }
-
-  .product-section.simplebudget .guide-card:hover {
-    border-color: var(--color-primary);
-  }
-
-  .product-section.simpletracker .guide-card:hover {
-    border-color: var(--color-tracker);
   }
 
   .guide-card h4 {

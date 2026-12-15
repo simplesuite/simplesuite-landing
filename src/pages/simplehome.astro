@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { products } from '../products';
+import desktopHome from '../assets/screenshots/simplehome/desktop-home.png';
+import desktopHistory from '../assets/screenshots/simplehome/desktop-history.png';
+import mobileMaintenance from '../assets/screenshots/simplehome/mobile-maintenance.png';
+import mobileAssets from '../assets/screenshots/simplehome/mobile-assets.png';
+
+const home = products.simplehome;
+const features = [
+  {
+    title: 'Work history',
+    description: 'Log a repair, a filter change, or an afternoon of yard work. Search your notes when you need to find a paint color or part number again.',
+  },
+  {
+    title: 'Maintenance reminders',
+    description: 'Set one-time, annual, or completion-based reminders. Complete a reminder to log the work, delay it, or dismiss that occurrence.',
+  },
+  {
+    title: 'Assets and service history',
+    description: 'Keep model numbers, manual links, installation dates, and details like furnace filter sizes alongside the work you have logged.',
+  },
+  {
+    title: 'Projects and costs',
+    description: 'Use checklists for small projects and compare an estimate with the totals or itemized costs from related work entries.',
+  },
+  {
+    title: 'Shared households',
+    description: 'Invite household members to keep maintenance records and reminders together.',
+  },
+  {
+    title: 'Data exports',
+    description: 'Download a filtered work history as CSV or export your selected household’s records as JSON.',
+  },
+];
+const screenshots = [
+  { image: desktopHome, label: 'Home', alt: 'Desktop dashboard with upcoming maintenance, recent work, and project spending', width: 1000 },
+  { image: desktopHistory, label: 'Work history', alt: 'Desktop work history showing filters, itemized costs, and the CSV export button', width: 1000 },
+  { image: mobileMaintenance, label: 'Maintenance on mobile', alt: 'Phone screen showing scheduled reminders and completion actions', width: 270 },
+  { image: mobileAssets, label: 'Assets on mobile', alt: 'Phone screen showing furnace filter size, model details, and service history', width: 270 },
+];
+---
+
+<Base
+  title="simpleHome — Home Maintenance Made Simple"
+  description="Keep a searchable home maintenance history, schedule recurring reminders, and track appliances, small projects, and costs with simpleHome."
+  ogImage={home.logo.src}
+>
+  <section class="product-hero">
+    <Image src={home.logo} alt="" width={72} height={72} loading="eager" />
+    <h1>Keep up with home maintenance</h1>
+    <p>Remember what you fixed, find the parts you used, and see what needs doing next.</p>
+    <div class="product-actions">
+      <a href={home.url} class="btn btn-home btn-large">Open simple<strong>Home</strong></a>
+      <a href={home.repo} class="btn btn-secondary btn-large">View on GitHub</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>What you can track</h2>
+    <div class="features-grid">
+      {features.map(({ title, description }) => (
+        <div class="feature-card">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+      ))}
+    </div>
+    <p class="pricing-note">
+      Free covers one property. Pro is $5/month and adds property sharing, support for multiple properties, and reporting across them.
+      <a href="/pricing#simplehome-pricing">See simpleHome pricing</a>
+    </p>
+  </section>
+
+  <section class="screenshots">
+    <h2>See simpleHome in action</h2>
+    <div class="screenshots-grid">
+      {screenshots.map(({ image, label, alt, width }) => (
+        <figure class:list={{ 'screenshot-wide': width > 500 }}>
+          <Image src={image} alt={alt} width={width} />
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="getting-started">
+    <h2>Start with one job</h2>
+    <p>Log something you did recently, like replacing a filter or painting the trim. Give your household a record you can find next time.</p>
+    <div class="product-actions">
+      <a href={home.url} class="btn btn-home btn-large">Open simple<strong>Home</strong></a>
+      <a href="/guides/getting-started-simplehome" class="btn btn-secondary btn-large">Getting started guide</a>
+    </div>
+    <p class="self-host">
+      You can also run the app on your own server.
+      <a href="https://github.com/simplesuite/simplesuite-selfhost">Self-hosting instructions</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .product-hero {
+    padding: 5rem 0 4rem;
+    text-align: center;
+  }
+
+  .product-hero img {
+    margin-bottom: 1.25rem;
+  }
+
+  .product-hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .product-hero p,
+  .getting-started p {
+    max-width: 36rem;
+    margin: 1rem auto 0;
+    color: var(--color-text-muted);
+  }
+
+  .product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .features,
+  .screenshots,
+  .getting-started {
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .features h2,
+  .screenshots h2,
+  .getting-started h2 {
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .feature-card {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-home);
+  }
+
+  .feature-card p,
+  figcaption,
+  .pricing-note {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .pricing-note {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  figure {
+    width: min(100%, 270px);
+    justify-self: center;
+    text-align: center;
+  }
+
+  .screenshot-wide {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+  }
+
+  .getting-started {
+    text-align: center;
+    padding-bottom: 5rem;
+  }
+
+  .getting-started .self-host {
+    margin-top: 1.5rem;
+  }
+
+  .self-host a,
+  .pricing-note a {
+    color: var(--color-home);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (max-width: 760px) {
+    .features-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .features-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .screenshots-grid {
+      gap: 1.25rem 0.75rem;
+    }
+  }
+</style>
