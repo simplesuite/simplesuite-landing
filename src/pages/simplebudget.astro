@@ -2,14 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import budgetLogo from '../assets/simplebudget.png';
-import budgetPage from '../assets/screenshots/simplebudget/budget_page.png';
-import transactionsPage from '../assets/screenshots/simplebudget/transactions_page.png';
-import transactionsSearch from '../assets/screenshots/simplebudget/transactions_search.png';
-import analyticsBudgetVSpent from '../assets/screenshots/simplebudget/analytics_budget_v_spent.png';
-import analyticsExpenseDist from '../assets/screenshots/simplebudget/analytics_expense_dist.png';
-import analyticsIncomeDist from '../assets/screenshots/simplebudget/analytics_income_dist.png';
-import sharingQrCode from '../assets/screenshots/simplebudget/sharing_qr_code.png';
-import exportCsv from '../assets/screenshots/simplebudget/export_csv.png';
+import desktopBudget from '../assets/screenshots/simplebudget/desktop-budget.png';
+import desktopTransactions from '../assets/screenshots/simplebudget/desktop-transactions.png';
+import mobileBudget from '../assets/screenshots/simplebudget/budget_page.png';
+import mobileTransactions from '../assets/screenshots/simplebudget/transactions_page.png';
+
+const screenshots = [
+  { image: desktopBudget, label: 'Monthly budget on desktop', alt: 'Desktop budget with planned and actual totals, spending categories, and remaining balances', width: 1100 },
+  { image: desktopTransactions, label: 'Transactions on desktop', alt: 'Desktop transaction table with category, date, and amount columns', width: 1100 },
+  { image: mobileBudget, label: 'Budget on mobile', alt: 'Mobile budget with monthly totals, income, and expense categories', width: 280 },
+  { image: mobileTransactions, label: 'Transactions on mobile', alt: 'Mobile transaction list with recent and uncategorized transactions', width: 280 },
+];
 ---
 
 <Base title="simpleBudget — Budgeting Made Simple" description="Plan your month, track your spending, and see where your money goes. A simple, mobile-first budget app.">
@@ -93,40 +96,13 @@ import exportCsv from '../assets/screenshots/simplebudget/export_csv.png';
 
   <section class="screenshots">
     <h2>See it in action</h2>
-    <p class="screenshots-sub">A clean, mobile-first interface designed for quick daily use.</p>
     <div class="screenshots-grid">
-      <div class="screenshot-item">
-        <Image src={budgetPage} alt="Budget page showing income and expense sections with remaining balances" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Budget overview</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={transactionsPage} alt="Transactions list showing recent expenses with categories" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Transactions</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={transactionsSearch} alt="Searching and filtering transactions" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Search & filter</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={analyticsBudgetVSpent} alt="Analytics chart comparing budgeted amounts versus actual spending" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Budget vs. spent</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={analyticsExpenseDist} alt="Pie chart showing expense distribution across categories" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Expense breakdown</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={analyticsIncomeDist} alt="Pie chart showing income distribution across categories" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Income breakdown</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={sharingQrCode} alt="QR code screen for sharing a budget with another user" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Share via QR</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={exportCsv} alt="CSV export options for downloading budget data" width={280} class="screenshot-img" />
-        <span class="screenshot-label">CSV export</span>
-      </div>
+      {screenshots.map(({ image, label, alt, width }) => (
+        <figure class:list={['screenshot-item', { 'screenshot-wide': width > 280 }]}>
+          <Image src={image} alt={alt} width={width} class="screenshot-img" />
+          <figcaption class="screenshot-label">{label}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
@@ -271,21 +247,24 @@ import exportCsv from '../assets/screenshots/simplebudget/export_csv.png';
     margin-bottom: 0.5rem;
   }
 
-  .screenshots-sub {
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 1.05rem;
-    margin-bottom: 2.5rem;
-  }
-
   .screenshots-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     justify-items: center;
   }
 
+  .screenshot-wide {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .screenshot-wide .screenshot-img {
+    max-width: 100%;
+  }
+
   .screenshot-item {
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;

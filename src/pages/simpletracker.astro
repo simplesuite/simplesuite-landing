@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import trackerLogo from '../assets/simpleTracker.png';
-import notesPage from '../assets/screenshots/simpletracker/notespage.png';
-import noteDetailsNote from '../assets/screenshots/simpletracker/notedetails_note.png';
-import noteDetailsList from '../assets/screenshots/simpletracker/notedetails_list.png';
-import tasksPage from '../assets/screenshots/simpletracker/taskspage.png';
-import taskDetails from '../assets/screenshots/simpletracker/taskdetails.png';
-import taskRecurring from '../assets/screenshots/simpletracker/taskdetails_recurring_completed.png';
-import projectsPage from '../assets/screenshots/simpletracker/projectspage.png';
-import projectDetails from '../assets/screenshots/simpletracker/projectdetails.png';
-import settings from '../assets/screenshots/simpletracker/settings.png';
+import desktopProject from '../assets/screenshots/simpletracker/desktop-project.png';
+import desktopNotes from '../assets/screenshots/simpletracker/desktop-notes.png';
+import mobileProject from '../assets/screenshots/simpletracker/projectdetails.png';
+import mobileTasks from '../assets/screenshots/simpletracker/taskspage.png';
+
+const screenshots = [
+  { image: desktopProject, label: 'Project on desktop', alt: 'Desktop project showing progress, shared members, notes, and tasks side by side', width: 1100 },
+  { image: desktopNotes, label: 'Markdown note on desktop', alt: 'Desktop Markdown note editor alongside note properties and sharing details', width: 1100 },
+  { image: mobileProject, label: 'Project on mobile', alt: 'Mobile project with its notes and due tasks', width: 280 },
+  { image: mobileTasks, label: 'Tasks on mobile', alt: 'Mobile task list grouped by due date', width: 280 },
+];
 ---
 
 <Base title="simpleTracker — Notes, Tasks & Projects Made Simple" description="Manage notes with Markdown, track tasks with subtasks and due dates, and organize everything into projects. Offline-first and mobile-ready.">
@@ -94,44 +96,13 @@ import settings from '../assets/screenshots/simpletracker/settings.png';
 
   <section class="screenshots">
     <h2>See it in action</h2>
-    <p class="screenshots-sub">A clean, mobile-first interface for notes, tasks, and projects.</p>
     <div class="screenshots-grid">
-      <div class="screenshot-item">
-        <Image src={notesPage} alt="Notes page showing a list of pinned and recent notes" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Notes</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={noteDetailsNote} alt="Text note with Markdown content and live preview" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Markdown note</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={noteDetailsList} alt="List note with checkable items" width={280} class="screenshot-img" />
-        <span class="screenshot-label">List note</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={tasksPage} alt="Tasks page showing tasks with due date indicators" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Tasks</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={taskDetails} alt="Task detail view with subtasks and due date" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Task details</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={taskRecurring} alt="Recurring task with completion and next occurrence" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Recurring tasks</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={projectsPage} alt="Projects page showing project list" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Projects</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={projectDetails} alt="Project detail view with grouped notes and tasks" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Project details</span>
-      </div>
-      <div class="screenshot-item">
-        <Image src={settings} alt="Settings page with QR code sharing and preferences" width={280} class="screenshot-img" />
-        <span class="screenshot-label">Settings & sharing</span>
-      </div>
+      {screenshots.map(({ image, label, alt, width }) => (
+        <figure class:list={['screenshot-item', { 'screenshot-wide': width > 280 }]}>
+          <Image src={image} alt={alt} width={width} class="screenshot-img" />
+          <figcaption class="screenshot-label">{label}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
@@ -340,21 +311,24 @@ import settings from '../assets/screenshots/simpletracker/settings.png';
     margin-bottom: 0.5rem;
   }
 
-  .screenshots-sub {
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 1.05rem;
-    margin-bottom: 2.5rem;
-  }
-
   .screenshots-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     justify-items: center;
   }
 
+  .screenshot-wide {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .screenshot-wide .screenshot-img {
+    max-width: 100%;
+  }
+
   .screenshot-item {
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
