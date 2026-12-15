@@ -47,11 +47,13 @@ This is the source for [simplesuite.dev](https://simplesuite.dev) — the landin
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Astro 5 |
+| Framework | Astro 7 |
 | Sitemap | @astrojs/sitemap |
 | Hosting | Vercel |
 
 ## Getting Started
+
+Use Node.js 22.23.4 or newer and npm 10.8.2 or newer.
 
 ```bash
 # Clone the repo
@@ -59,7 +61,7 @@ git clone https://github.com/simplesuite/simplesuite-landing.git
 cd simplesuite-landing
 
 # Install dependencies
-npm install
+npm ci
 
 # Start dev server
 npm run dev
