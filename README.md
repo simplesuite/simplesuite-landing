@@ -26,6 +26,7 @@ This is the source for [simplesuite.dev](https://simplesuite.dev) — the landin
 |-----|-------------|------|
 | simpleBudget | Personal budgeting & expense tracking | [simplesuite/simplebudget](https://github.com/simplesuite/simplebudget) |
 | simpleTracker | Notes, tasks & project management | [simplesuite/simpletracker](https://github.com/simplesuite/simpletracker) |
+| [simpleHome](https://home.simplesuite.dev) | Home maintenance, assets & small projects | [simplesuite/simplehome](https://github.com/simplesuite/simplehome) |
 | Self-Host | Deploy the full stack on your own server | [simplesuite/simplesuite-selfhost](https://github.com/simplesuite/simplesuite-selfhost) |
 
 ## Pages
@@ -35,6 +36,7 @@ This is the source for [simplesuite.dev](https://simplesuite.dev) — the landin
 | `/` | Landing page |
 | `/simplebudget` | simpleBudget product page |
 | `/simpletracker` | simpleTracker product page |
+| `/simplehome` | simpleHome product page |
 | `/pricing` | Pricing & FAQ |
 | `/about` | About page |
 | `/guides` | User guides |
@@ -84,6 +86,7 @@ src/
 │   ├── index.astro
 │   ├── simplebudget.astro
 │   ├── simpletracker.astro
+│   ├── simplehome.astro
 │   ├── pricing.astro
 │   ├── about.astro
 │   ├── guides/

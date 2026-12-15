@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { products } from '../products';
 ---
 
 <Base title="About — simpleSuite" description="The story behind simpleSuite and why we build simple tools.">
@@ -20,8 +21,8 @@ import Base from '../layouts/Base.astro';
       <p>We don't sell data, run ads, or partner with third parties who want your info. Your data stays between you and the app.</p>
     </div>
     <div class="value-card">
-      <h3>Works offline</h3>
-      <p>Every simpleSuite app works as a PWA — even when your connection doesn't. Log data on the go and it syncs when you're back online.</p>
+      <h3>Installable apps</h3>
+      <p>Use simpleSuite from your browser or add your apps to your home screen for quick access.</p>
     </div>
   </section>
 
@@ -31,10 +32,8 @@ import Base from '../layouts/Base.astro';
       simpleSuite started with simple<strong>Budget</strong> — a weekend project to replace a spreadsheet that got out of hand. Turns out a lot of people had the same problem: they wanted simple tools that just work.
     </p>
     <p>
-      So we kept building. simple<strong>Tracker</strong> came next for notes, tasks, and projects. The philosophy is the same across every app: lean, fast, focused.
-    </p>
-    <p>
-      Today, thousands of people use simpleSuite apps to manage their money and stay on top of their tasks without spending hours fiddling with settings or learning complex features.
+      So we kept building. simple<strong>Tracker</strong> came next for notes, tasks, and projects.
+      simple<strong>Home</strong> gives households a place to track maintenance, assets, and the work they do around the house.
     </p>
   </section>
 
@@ -44,6 +43,7 @@ import Base from '../layouts/Base.astro';
     <div class="cta-buttons">
       <a href="https://budget.simplesuite.dev" class="btn btn-primary btn-large">Open simple<strong>Budget</strong></a>
       <a href="https://tracker.simplesuite.dev" class="btn btn-secondary btn-large">Open simple<strong>Tracker</strong></a>
+      <a href={products.simplehome.url} class="btn btn-home btn-large">Open simple<strong>Home</strong></a>
     </div>
   </section>
 </Base>

@@ -3,6 +3,9 @@ import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import budgetLogo from "../assets/simplebudget.png";
 import trackerLogo from "../assets/simpleTracker.png";
+import { products } from "../products";
+
+const home = products.simplehome;
 ---
 
 <Base
@@ -11,7 +14,7 @@ import trackerLogo from "../assets/simpleTracker.png";
 >
   <section class="pricing-hero">
     <h1>Simple pricing, no surprises</h1>
-    <p>Every app starts free. Upgrade when you need more.</p>
+    <p>Every app starts free. Pro plans are available for simpleBudget and simpleTracker.</p>
   </section>
 
   <section class="self-host-banner">
@@ -140,6 +143,37 @@ import trackerLogo from "../assets/simpleTracker.png";
     </div>
   </section>
 
+  <section class="product-pricing home-section" id="simplehome-pricing">
+    <h2 class="product-pricing-title">
+      <Image src={home.logo} alt="" width={32} height={32} class="pricing-logo" />
+      <span>simple<strong>Home</strong></span>
+    </h2>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-header">
+          <h3>Free</h3>
+          <div class="plan-price"><span class="price">$0</span><span class="period">/month</span></div>
+        </div>
+        <ul class="plan-features">
+          <li>Work history and recurring maintenance reminders</li>
+          <li>Assets, projects, and itemized costs</li>
+          <li>Manage, switch between, and share multiple households</li>
+          <li>Work history CSV and household JSON exports</li>
+        </ul>
+        <a href={home.url} class="btn btn-home btn-large plan-cta">Open simple<strong>Home</strong></a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-header">
+          <h3>Pro</h3>
+          <p class="period">Planned subscription</p>
+        </div>
+        <p class="planned-feature">
+          <strong>Multi-property reporting</strong> brings maintenance history and spending from multiple properties into one report.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="faq">
     <h2>Questions?</h2>
     <div class="faq-grid">
@@ -174,8 +208,7 @@ import trackerLogo from "../assets/simpleTracker.png";
       <div class="faq-item">
         <h4>Is there a bundle discount?</h4>
         <p>
-          Not yet — each app is priced and billed independently. We may offer
-          bundle pricing as the suite grows.
+          simpleBudget Pro and simpleTracker Pro are billed separately.
         </p>
       </div>
     </div>
@@ -263,7 +296,7 @@ import trackerLogo from "../assets/simpleTracker.png";
 
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
     max-width: 750px;
   }
@@ -370,6 +403,24 @@ import trackerLogo from "../assets/simpleTracker.png";
 
   .tracker-section .plan-features li::before {
     color: var(--color-tracker);
+  }
+
+  .home-section {
+    scroll-margin-top: 5rem;
+  }
+
+  .planned-feature {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .planned-feature strong {
+    color: var(--color-home);
+  }
+
+  .home-section .plan-features li::before {
+    color: var(--color-home);
   }
 
   .faq {
