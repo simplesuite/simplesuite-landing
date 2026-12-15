@@ -1,0 +1,299 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { products } from '../products';
+---
+
+<Base title="Your account | simpleSuite" description="Manage your simpleSuite account and access your apps." noIndex>
+  <script is:inline src="/config.js"></script>
+
+  <div class="account" id="suite-account">
+    <div class="account-heading">
+      <h1>Your account</h1>
+      <p id="account-instance"></p>
+    </div>
+
+    <p id="account-loading" role="status">Checking your session…</p>
+    <p id="account-message" role="status" class="message" hidden></p>
+    <p id="account-error" role="alert" class="message error" hidden></p>
+
+    <section id="account-auth" class="account-form card" aria-labelledby="sign-in-heading" hidden>
+      <h2 id="sign-in-heading">Sign in</h2>
+      <form id="account-sign-in">
+        <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <button class="text-button" type="button" id="account-forgot">Send password reset email</button>
+          <button class="text-button" type="button" id="account-sign-in-resend" hidden>Resend verification email</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="account-recovery" class="account-form card" aria-labelledby="recovery-heading" hidden>
+      <h2 id="recovery-heading">Choose a new password</h2>
+      <form id="account-password">
+        <label>New password <input name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
+        <button class="btn btn-primary" type="submit">Save password</button>
+      </form>
+    </section>
+
+    <details class="account-form card backend" id="account-backend" hidden>
+      <summary>Backend settings</summary>
+      <form id="account-backend-form">
+        <label>Supabase URL <input name="url" type="url" required placeholder="https://supabase.example.com" /></label>
+        <label>Supabase publishable or anon key <input name="key" type="text" required spellcheck="false" autocomplete="off" /></label>
+        <fieldset>
+          <legend>App links (optional)</legend>
+          {Object.entries(products).map(([key, product]) => (
+            <label>{product.name} URL <input name={key} type="url" /></label>
+          ))}
+        </fieldset>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Use this backend</button>
+          <button class="text-button" type="button" id="account-default-backend">Use SimpleSuite Cloud</button>
+        </div>
+      </form>
+    </details>
+
+    <div id="account-dashboard" hidden>
+      <section class="card profile" aria-labelledby="profile-heading">
+        <div class="section-heading">
+          <h2 id="profile-heading">Profile</h2>
+          <button class="btn btn-secondary" type="button" id="account-sign-out">Sign out</button>
+        </div>
+        <div class="profile-details">
+          <p id="account-name" class="profile-name"></p>
+          <div class="profile-email">
+            <p id="account-email" class="muted"></p>
+            <p id="account-email-verification" class="muted" hidden></p>
+          </div>
+          <p id="account-email-pending" class="muted" hidden></p>
+        </div>
+        <div class="actions profile-actions">
+          <button class="text-button" type="button" id="account-change-email" aria-controls="account-email-change" aria-expanded="false" hidden>Change email</button>
+          <button class="text-button" type="button" id="account-profile-reset" hidden>Reset password</button>
+          <button class="text-button" type="button" id="account-profile-resend" hidden>Resend verification email</button>
+        </div>
+        <form id="account-email-change" class="profile-form" hidden>
+          <label>New email address <input name="email" type="email" autocomplete="email" required /></label>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Send confirmation</button>
+            <button class="text-button" type="button" id="account-email-cancel">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="account-invitations" class="card invitations" aria-labelledby="invitations-heading" hidden>
+        <div>
+          <h2 id="invitations-heading">Household invitations</h2>
+          <p id="account-invitation-count" class="muted"></p>
+        </div>
+        <a class="btn btn-secondary" id="account-invitation-link" hidden>Review in SimpleHome</a>
+      </section>
+
+      <section class="apps" aria-labelledby="apps-heading">
+        <h2 id="apps-heading">Your apps</h2>
+        <div class="app-grid">
+          {Object.entries(products).map(([key, product]) => (
+            <article class="card app" data-app={key} style={`--app-color: ${product.color}`}>
+              <div class="app-heading">
+                <Image src={product.logo} alt="" width={38} height={38} />
+                <h3>simple<strong>{product.name}</strong></h3>
+              </div>
+              <dl>
+                <div>
+                  <dt>Data</dt>
+                  <dd data-presence>Checking…</dd>
+                </div>
+                <div>
+                  <dt>Access</dt>
+                  <dd data-plan>Checking…</dd>
+                  <dd data-plan-date class="muted" hidden></dd>
+                </div>
+              </dl>
+              <div class="app-actions">
+                <a class="btn btn-secondary app-open" data-app-link aria-label={`Open simple${product.name}`} hidden>Open app</a>
+                <span class="muted" data-missing-link hidden>App link unavailable</span>
+                <div class="actions app-secondary">
+                  <a class="text-button" data-export aria-label={`Export data in simple${product.name} settings`} hidden>Export data</a>
+                  <button class="text-button" type="button" data-billing aria-label={`Manage simple${product.name} billing`} hidden>Manage billing</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="account-data-controls" class="data-controls" aria-labelledby="data-controls-heading" hidden>
+        <h2 id="data-controls-heading">Data and account deletion</h2>
+        <div class="card deletion-card">
+          <p class="muted" id="account-data-controls-status" role="status" hidden></p>
+          <button class="text-button" type="button" id="account-retry-controls" hidden>Try again</button>
+          <div id="account-delete-options" hidden>
+            <div class="deletion-group">
+              <h3>App data</h3>
+              <p class="muted">Clear data from an individual app and keep your account and subscriptions.</p>
+              <ul class="deletion-list">
+                {Object.entries(products).map(([key, product]) => (
+                  <li data-app-deletion={key} data-app-name={`simple${product.name}`}>
+                    <div>
+                      <strong>simple{product.name}</strong>
+                      <p class="muted" data-delete-blocker hidden>Resolve sharing for data you own before deleting it.</p>
+                    </div>
+                    <button class="btn btn-secondary danger-action" type="button" data-delete-app hidden>Delete data</button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="deletion-account">
+              <div>
+                <h3>SimpleSuite account</h3>
+                <p class="muted">Permanently delete your account and its app data from this backend.</p>
+                <p class="muted" id="account-delete-blocker" hidden></p>
+              </div>
+              <button class="btn btn-secondary danger-action" type="button" id="account-delete" hidden>Delete account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="account-delete-dialog" aria-labelledby="account-delete-heading">
+    <form id="account-delete-form">
+      <h2 id="account-delete-heading"></h2>
+      <p id="account-delete-description"></p>
+      <p id="account-delete-error" class="message error" role="alert" hidden></p>
+      <label>Confirm with your current password <input name="password" type="password" autocomplete="current-password" required /></label>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" id="account-delete-cancel">Cancel</button>
+        <button class="btn btn-secondary danger-action" type="submit" id="account-delete-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p>Enable JavaScript to sign in and view your account.</p></noscript>
+</Base>
+
+<script>
+  import '../account/page';
+</script>
+
+<style>
+  .account {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding-top: clamp(2.25rem, 6vw, 5rem);
+  }
+
+  .account-heading { margin-bottom: 1.75rem; }
+  h1 { font-size: clamp(2.125rem, 6vw, 3.5rem); line-height: 1.1; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.1rem; font-weight: 500; }
+  #account-instance, .muted, dt { color: var(--color-text-muted); }
+  #account-instance { margin-top: .35rem; overflow-wrap: anywhere; }
+  #account-instance:empty, .profile-name:empty, #account-email:empty { display: none; }
+  [hidden] { display: none !important; }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: .875rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .account-form { max-width: 31rem; margin-bottom: 1rem; }
+
+  form, fieldset { display: grid; gap: .9rem; }
+  form { margin-top: .85rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { margin-bottom: .3rem; }
+  label { display: grid; gap: .3rem; }
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: .65rem .75rem;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: .5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  summary { cursor: pointer; font-weight: 600; }
+  .actions { display: flex; gap: .65rem 1rem; align-items: center; flex-wrap: wrap; }
+  .actions .btn { min-height: 2.5rem; }
+  form > .btn { justify-self: start; }
+
+  .text-button {
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    color: inherit;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    min-height: 2.5rem;
+  }
+
+  button:disabled { opacity: .65; cursor: wait; }
+  :is(a, button, input, summary):focus-visible { outline: 2px solid var(--color-home); outline-offset: 3px; }
+
+  .message { border-radius: .5rem; padding: .65rem .9rem; margin-bottom: 1rem; background: var(--color-surface); }
+  .error { border: 1px solid #d97773; }
+  #account-dashboard { display: grid; gap: clamp(1.5rem, 4vw, 2.25rem); }
+  .profile { display: grid; gap: .85rem; overflow-wrap: anywhere; }
+  .section-heading, .invitations, .deletion-list li, .deletion-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+  }
+  .invitations { border-left: 2px solid var(--color-home); }
+  .profile-details { padding-bottom: .8rem; border-bottom: 1px solid rgba(255, 255, 255, .09); }
+  .profile-email { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .65rem; }
+  #account-email-verification { font-size: .85rem; }
+  #account-email-verification::before { content: "·"; margin-right: .45rem; }
+  .profile-form { max-width: 28rem; margin-top: 0; }
+  .profile-name { font-weight: 600; }
+  .profile-actions { gap: 0 1.15rem; }
+  a.text-button { display: inline-flex; align-items: center; }
+
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; margin-top: .75rem; }
+  .app { display: flex; flex-direction: column; gap: 1rem; border-top-color: var(--app-color); }
+  .app-heading { display: flex; align-items: center; gap: .65rem; }
+  .app-heading img { border-radius: .45rem; }
+  .app dl { display: grid; gap: .75rem; }
+  dt { font-size: .85rem; }
+  dd { margin: 0; }
+  [data-plan-date] { font-size: .85rem; }
+  .app-actions { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, .09); padding-top: .85rem; }
+  .app-open { min-height: 2.5rem; }
+  .app-secondary { gap: 0 .9rem; }
+  @media (min-width: 54rem) {
+    .app-secondary { min-height: 2.5rem; }
+  }
+
+  .deletion-card { margin-top: .75rem; }
+  .deletion-card .muted { font-size: .9rem; }
+  .deletion-list { list-style: none; padding: 0; margin: .6rem 0 0; }
+  .deletion-list li { padding: .65rem 0; border-top: 1px solid rgba(255, 255, 255, .09); }
+  .deletion-list li:first-child { border-top: 0; }
+  .deletion-account { margin-top: .7rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .deletion-account h3 { font-weight: 600; }
+  #account-delete-blocker { margin-top: .3rem; }
+  .danger-action { color: #ffb2ac; }
+  dialog {
+    margin: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    width: min(30rem, calc(100vw - 2rem));
+    border-radius: .875rem;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .65); }
+  dialog form { margin: 0; }
+</style>
