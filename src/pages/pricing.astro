@@ -121,8 +121,8 @@ const home = products.simplehome;
         >
       </div>
 
-      <div class="plan-card featured tracker-featured">
-        <div class="plan-badge tracker-badge">Pro</div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Pro</div>
         <div class="plan-header">
           <h3>Pro</h3>
           <div class="plan-price">
@@ -163,10 +163,11 @@ const home = products.simplehome;
           <li>Assets, projects, and itemized costs</li>
           <li>Work history CSV and household JSON exports</li>
         </ul>
-        <a href={home.url} class="btn btn-home btn-large plan-cta">Open simple<strong>Home</strong></a>
+        <a href={home.url} class="btn btn-secondary btn-large plan-cta">Get Started</a>
       </div>
 
-      <div class="plan-card">
+      <div class="plan-card featured">
+        <div class="plan-badge">Pro</div>
         <div class="plan-header">
           <h3>Pro</h3>
           <div class="plan-price">
@@ -322,8 +323,8 @@ const home = products.simplehome;
   }
 
   .plan-card.featured {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 40px rgba(76, 128, 158, 0.15);
+    border-color: var(--plan-accent, var(--color-primary));
+    box-shadow: 0 0 40px color-mix(in srgb, var(--plan-accent, var(--color-primary)) 15%, transparent);
   }
 
   .plan-badge {
@@ -331,8 +332,8 @@ const home = products.simplehome;
     top: -0.75rem;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--color-primary);
-    color: #fff;
+    background: var(--plan-accent, var(--color-primary));
+    color: var(--plan-badge-text, #fff);
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.25rem 1rem;
@@ -382,7 +383,7 @@ const home = products.simplehome;
     content: "✓";
     position: absolute;
     left: 0;
-    color: var(--color-primary);
+    color: var(--plan-accent, var(--color-primary));
     font-weight: 700;
   }
 
@@ -401,26 +402,15 @@ const home = products.simplehome;
     color: #000;
   }
 
-  .plan-card.tracker-featured {
-    border-color: var(--color-tracker);
-    box-shadow: 0 0 40px rgba(215, 154, 0, 0.15);
-  }
-
-  .tracker-badge {
-    background: var(--color-tracker) !important;
-    color: #000 !important;
-  }
-
-  .tracker-section .plan-features li::before {
-    color: var(--color-tracker);
+  .tracker-section {
+    --plan-accent: var(--color-tracker);
+    --plan-badge-text: #000;
   }
 
   .home-section {
+    --plan-accent: var(--color-home);
+    --plan-badge-text: #153c33;
     scroll-margin-top: 5rem;
-  }
-
-  .home-section .plan-features li::before {
-    color: var(--color-home);
   }
 
   .faq {
