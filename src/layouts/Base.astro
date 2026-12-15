@@ -10,12 +10,14 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  noIndex?: boolean;
 }
 
 const {
   title,
   description = suiteDescription,
   ogImage = "/android-chrome-192x192.png",
+  noIndex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -37,6 +39,7 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -127,6 +130,7 @@ const structuredData = {
           <a href="/pricing">Pricing</a>
           <a href="/guides">Guides</a>
           <a href="/about">About</a>
+          <a href="/account" aria-current={Astro.url.pathname.replace(/\/$/, "") === "/account" ? "page" : undefined}>Account</a>
           <a
             href="https://github.com/simplesuite"
             target="_blank"
@@ -153,6 +157,7 @@ const structuredData = {
           <a href="/pricing">Pricing</a>
           <a href="/guides">Guides</a>
           <a href="/about">About</a>
+          <a href="/account" aria-current={Astro.url.pathname.replace(/\/$/, "") === "/account" ? "page" : undefined}>Account</a>
           <a
             href="https://github.com/simplesuite"
             target="_blank"
@@ -190,6 +195,7 @@ const structuredData = {
           <a href="/guides">Guides</a>
           <a href="/pricing">Pricing</a>
           <a href="/about">About</a>
+          <a href="/account" aria-current={Astro.url.pathname.replace(/\/$/, "") === "/account" ? "page" : undefined}>Account</a>
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
