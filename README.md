@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simplesuite/simplesuite-landing/blob/main/LICENSE"><img src="https://img.shields.io/github/license/simplesuite/simplesuite-landing" alt="License" /></a>
+  <a href="https://github.com/simplesuite/simplesuite-landing/blob/master/LICENSE"><img src="https://img.shields.io/github/license/simplesuite/simplesuite-landing" alt="License" /></a>
   <a href="https://github.com/simplesuite/simplesuite-landing/stargazers"><img src="https://img.shields.io/github/stars/simplesuite/simplesuite-landing" alt="Stars" /></a>
   <a href="https://github.com/simplesuite/simplesuite-landing/issues"><img src="https://img.shields.io/github/issues/simplesuite/simplesuite-landing" alt="Issues" /></a>
 </p>
@@ -49,7 +49,9 @@ This is the source for [simplesuite.dev](https://simplesuite.dev) — the landin
 | Layer | Technology |
 |-------|-----------|
 | Framework | Astro 7 |
+| Content | MDX guides (@astrojs/mdx) |
 | Sitemap | @astrojs/sitemap |
+| Accounts | Supabase (@supabase/supabase-js) |
 | Hosting | Vercel |
 
 ## Getting Started
@@ -80,9 +82,10 @@ npm run dev
 
 ```
 src/
-├── assets/          # Images and SVGs
+├── account/         # Account page logic (backend selection, data, page)
+├── assets/          # Images, logos, and app screenshots
 ├── content/
-│   └── guides/      # Markdown guide articles
+│   └── guides/      # Markdown and MDX guide articles
 ├── layouts/
 │   └── Base.astro   # Shared page layout
 ├── pages/
@@ -91,12 +94,26 @@ src/
 │   ├── simpletracker.astro
 │   ├── simplehome.astro
 │   ├── pricing.astro
+│   ├── account.astro
 │   ├── about.astro
 │   ├── guides/
 │   ├── privacy.astro
 │   └── terms.astro
+├── products.ts      # App metadata shared across pages
 └── content.config.ts
+
+public/config.js     # Runtime backend configuration for the account page
 ```
+
+## Account Backends
+
+The account page uses SimpleSuite Cloud by default. On the sign-in screen, open **Backend settings** to enter a custom Supabase URL, publishable or anon key, and optional app URLs. The settings apply to this browser. The dashboard checks for data on the selected instance, shows counts for owned and shared data, and displays billing for SimpleSuite Cloud. When the backend supports SimpleHome invitations, the account page shows how many are pending.
+
+To host the landing site with your own suite, set `window.__SUPABASE_CONFIG__` in [`public/config.js`](public/config.js) before deploying. Set each app URL to its address in your deployment. Use an HTTPS Supabase URL when the account page is served over HTTPS. Allow your account page’s `/account` and `/account?mode=reset` URLs in the backend’s Supabase Auth redirect settings for email verification and password resets.
+
+The account SQL ships as the `suite_account` migration in [simplesuite-selfhost](https://github.com/simplesuite/simplesuite-selfhost/blob/master/supabase/migrations/20261215000500_suite_account.sql). Apply it to the selected Supabase database after the shared suite migrations (the self-host Compose stack does this automatically). It keeps the public profile email in sync after a confirmed Auth email change and enables self-service data and account deletion. The account page discovers the deletion controls from the connected backend.
+
+App-data deletion keeps the account and subscription. It removes owned data and access to shared data, preserves other users’ resources, and requires owners to resolve sharing before deleting shared resources they own. Existing device sessions for the deleted app must sign in again to save changes. Data on another backend and unsynced local copies are outside the operation. Account deletion checks the billing entitlements synced to Supabase and requires all subscriptions to have ended.
 
 ## Contributing
 
@@ -105,15 +122,3 @@ Contributions are welcome! Please open an issue or submit a pull request.
 ## License
 
 This project is licensed under the [GNU AGPL v3](LICENSE).
-
-
-## Account backends
-
-The account page uses SimpleSuite Cloud by default. On the sign-in screen, open **Backend settings** to enter a custom Supabase URL, publishable or anon key, and optional app URLs. The settings apply to this browser. The dashboard checks for data on the selected instance, shows counts for owned and shared data, and displays billing for SimpleSuite Cloud. When the backend supports SimpleHome invitations, the account page shows how many are pending.
-
-To host the landing site with your own suite, set `window.__SUPABASE_CONFIG__` in [`public/config.js`](public/config.js) before deploying. Set each app URL to its address in your deployment. Use an HTTPS Supabase URL when the account page is served over HTTPS. Allow your account page’s `/account` and `/account?mode=reset` URLs in the backend’s Supabase Auth redirect settings for email verification and password resets.
-
-
-The account SQL ships as the `suite_account` migration in [simplesuite-selfhost](https://github.com/simplesuite/simplesuite-selfhost/blob/master/supabase/migrations/20261215000500_suite_account.sql). Apply it to the selected Supabase database after the shared suite migrations (the self-host Compose stack does this automatically). It keeps the public profile email in sync after a confirmed Auth email change and enables self-service data and account deletion. The account page discovers the deletion controls from the connected backend.
-
-App-data deletion keeps the account and subscription. It removes owned data and access to shared data, preserves other users’ resources, and requires owners to resolve sharing before deleting shared resources they own. Existing device sessions for the deleted app must sign in again to save changes. Data on another backend and unsynced local copies are outside the operation. Account deletion checks the billing entitlements synced to Supabase and requires all subscriptions to have ended.
