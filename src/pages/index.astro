@@ -5,7 +5,7 @@ import budgetLogo from "../assets/simplebudget.png";
 import trackerLogo from "../assets/simpleTracker.png";
 import budgetScreenshot from "../assets/screenshots/simplebudget/budget_page.png";
 import trackerScreenshot from "../assets/screenshots/simpletracker/projectdetails.png";
-import homeScreenshot from "../assets/screenshots/simplehome/mobile-maintenance.png";
+import homeScreenshot from "../assets/screenshots/simplehome/mobile-home.png";
 import { products } from "../products";
 
 const home = products.simplehome;
@@ -133,7 +133,8 @@ const home = products.simplehome;
         <div class="product-card-preview">
           <Image
             src={homeScreenshot}
-            alt="simpleHome showing scheduled maintenance with options to complete, delay, or dismiss each reminder"
+            densities={[1, 2]}
+            alt="simpleHome mobile dashboard showing upcoming maintenance, active projects, and recent work"
             width={280}
             class="product-card-screenshot"
           />
