@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { products } from '../products';
 import desktopHome from '../assets/screenshots/simplehome/desktop-home.png';
 import desktopHistory from '../assets/screenshots/simplehome/desktop-history.png';
+import mobileHome from '../assets/screenshots/simplehome/mobile-home.png';
 import mobileMaintenance from '../assets/screenshots/simplehome/mobile-maintenance.png';
 import mobileAssets from '../assets/screenshots/simplehome/mobile-assets.png';
 
@@ -37,6 +38,7 @@ const features = [
 const screenshots = [
   { image: desktopHome, label: 'Home', alt: 'Desktop dashboard with upcoming maintenance, recent work, and project spending', width: 1000 },
   { image: desktopHistory, label: 'Work history', alt: 'Desktop work history showing filters, itemized costs, and the CSV export button', width: 1000 },
+  { image: mobileHome, label: 'Home on mobile', alt: 'Phone dashboard showing upcoming maintenance, active projects, and bottom navigation', width: 270 },
   { image: mobileMaintenance, label: 'Maintenance on mobile', alt: 'Phone screen showing scheduled reminders and completion actions', width: 270 },
   { image: mobileAssets, label: 'Assets on mobile', alt: 'Phone screen showing furnace filter size, model details, and service history', width: 270 },
 ];
@@ -78,7 +80,7 @@ const screenshots = [
     <div class="screenshots-grid">
       {screenshots.map(({ image, label, alt, width }) => (
         <figure class:list={{ 'screenshot-wide': width > 500 }}>
-          <Image src={image} alt={alt} width={width} />
+          <Image src={image} alt={alt} width={width} densities={[1, 2]} />
           <figcaption>{label}</figcaption>
         </figure>
       ))}
@@ -178,7 +180,7 @@ const screenshots = [
 
   .screenshots-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     max-width: 960px;
     margin: 0 auto;
@@ -231,6 +233,12 @@ const screenshots = [
 
   @media (max-width: 520px) {
     .features-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 799px) {
+    .screenshots-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
